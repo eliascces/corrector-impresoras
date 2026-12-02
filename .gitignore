@@ -1,0 +1,14 @@
+bin/
+obj/
+dist/
+*.user
+.vs/
+Reportes/
+folio.txt
+
+# Material de trabajo de diseño (impeccable)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/shots/
+.impeccable/questions/
+.impeccable/config.local.json
