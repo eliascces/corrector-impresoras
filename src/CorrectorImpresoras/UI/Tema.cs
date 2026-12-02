@@ -20,6 +20,7 @@ namespace CorrectorImpresoras.UI
         public static readonly Color Rojo = Color.FromArgb(0xC8, 0x10, 0x2E);
         public static readonly Color RojoOscuro = Color.FromArgb(0xA0, 0x0C, 0x24);
         public static readonly Color RojoRegla = Color.FromArgb(0xE9, 0xA3, 0xAD);
+        public static readonly Color RojoApagado = Color.FromArgb(0xB0, 0x6A, 0x74); // texto deshabilitado, ~4:1 sobre papel
         public static readonly Color RojoTenue = Color.FromArgb(0xF6, 0xDD, 0xE1);
         public static readonly Color Azul = Color.FromArgb(0x1F, 0x3A, 0x93);
         public static readonly Color Amarillo = Color.FromArgb(0xFF, 0xF3, 0xB0);

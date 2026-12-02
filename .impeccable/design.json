@@ -1,0 +1,489 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T05:02:15.926Z",
+  "title": "Design System: Corrector de Impresoras",
+  "extensions": {
+    "colorMeta": {
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#FBF8EF",
+        "tonalRamp": [
+          "#272625",
+          "#464542",
+          "#656360",
+          "#84827d",
+          "#a3a19b",
+          "#c2bfb8",
+          "#dedbd3",
+          "#f5f2e9"
+        ]
+      },
+      "blanco": {
+        "role": "neutral",
+        "displayName": "Blanco cálido",
+        "canonical": "#FFFEFA",
+        "tonalRamp": [
+          "#262626",
+          "#454544",
+          "#646362",
+          "#838280",
+          "#a1a19e",
+          "#c0bfbc",
+          "#dcdbd8",
+          "#f3f2ef"
+        ]
+      },
+      "rojo": {
+        "role": "primary",
+        "displayName": "Rojo de imprenta",
+        "canonical": "#C8102E",
+        "tonalRamp": [
+          "#860b1f",
+          "#cb1e3a",
+          "#d4435b",
+          "#dc687b",
+          "#e58d9b",
+          "#edb2bc",
+          "#f5d4d9",
+          "#fbf0f2"
+        ]
+      },
+      "rojo-oscuro": {
+        "role": "primary",
+        "displayName": "Rojo prensado",
+        "canonical": "#A00C24",
+        "tonalRamp": [
+          "#870a1e",
+          "#ab273d",
+          "#b94b5d",
+          "#c66e7d",
+          "#d4929d",
+          "#e2b5bc",
+          "#efd6da",
+          "#f9f0f2"
+        ]
+      },
+      "rojo-hover": {
+        "role": "primary",
+        "displayName": "Rojo hover",
+        "canonical": "#B00E29",
+        "tonalRamp": [
+          "#860b1f",
+          "#b7243c",
+          "#c3485c",
+          "#cf6c7c",
+          "#db909c",
+          "#e6b4bc",
+          "#f1d5da",
+          "#faf0f2"
+        ]
+      },
+      "rojo-regla": {
+        "role": "primary",
+        "displayName": "Regla rosada",
+        "canonical": "#E9A3AD",
+        "tonalRamp": [
+          "#322325",
+          "#5a3f43",
+          "#825b60",
+          "#aa777e",
+          "#d2939c",
+          "#edb2bb",
+          "#f5d4d9",
+          "#fbf0f1"
+        ]
+      },
+      "rojo-tenue": {
+        "role": "primary",
+        "displayName": "Rojo lavado",
+        "canonical": "#F6DDE1",
+        "tonalRamp": [
+          "#2a2526",
+          "#4b4344",
+          "#6c6163",
+          "#8d7f81",
+          "#ae9da0",
+          "#d0bbbe",
+          "#eed6da",
+          "#fbf0f2"
+        ]
+      },
+      "azul": {
+        "role": "secondary",
+        "displayName": "Tinta azul",
+        "canonical": "#1F3A93",
+        "tonalRamp": [
+          "#142660",
+          "#2b4499",
+          "#4e63a9",
+          "#7082ba",
+          "#93a0cb",
+          "#b6bfdc",
+          "#d6dbeb",
+          "#f0f2f8"
+        ]
+      },
+      "amarillo": {
+        "role": "tertiary",
+        "displayName": "Amarillo de copia",
+        "canonical": "#FFF3B0",
+        "tonalRamp": [
+          "#29271c",
+          "#494632",
+          "#696449",
+          "#8a835f",
+          "#aaa275",
+          "#cbc18c",
+          "#e8dda0",
+          "#fff4b8"
+        ]
+      },
+      "amarillo-regla": {
+        "role": "tertiary",
+        "displayName": "Regla dorada",
+        "canonical": "#E3C96A",
+        "tonalRamp": [
+          "#2b2714",
+          "#4e4525",
+          "#716435",
+          "#948345",
+          "#b7a255",
+          "#d9c166",
+          "#eddc9f",
+          "#f9f3dd"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta negra",
+        "canonical": "#2B2B2B",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "tinta-suave": {
+        "role": "neutral",
+        "displayName": "Tinta gastada",
+        "canonical": "#6A5F58",
+        "tonalRamp": [
+          "#2a2623",
+          "#4b443f",
+          "#6c625b",
+          "#89817b",
+          "#a6a09b",
+          "#c3bfbc",
+          "#dddbd9",
+          "#f3f2f2"
+        ]
+      },
+      "verde": {
+        "role": "status",
+        "displayName": "Verde visto",
+        "canonical": "#1E7B34",
+        "tonalRamp": [
+          "#0c3014",
+          "#155624",
+          "#207c36",
+          "#4c965d",
+          "#78b085",
+          "#a4c9ad",
+          "#cce1d1",
+          "#edf4ef"
+        ]
+      },
+      "ambar": {
+        "role": "status",
+        "displayName": "Ámbar texto",
+        "canonical": "#8A5D00",
+        "tonalRamp": [
+          "#372500",
+          "#634300",
+          "#8d6106",
+          "#a38037",
+          "#ba9f68",
+          "#d0be99",
+          "#e5dbc6",
+          "#f6f2eb"
+        ]
+      },
+      "ambar-trazo": {
+        "role": "status",
+        "displayName": "Ámbar trazo",
+        "canonical": "#C98A00",
+        "tonalRamp": [
+          "#362500",
+          "#624300",
+          "#8d6100",
+          "#b97f00",
+          "#d29e2b",
+          "#e1bd70",
+          "#eedaaf",
+          "#f9f2e2"
+        ]
+      },
+      "seleccion": {
+        "role": "neutral",
+        "displayName": "Selección",
+        "canonical": "#FFF8D8",
+        "tonalRamp": [
+          "#272621",
+          "#47453c",
+          "#676457",
+          "#868272",
+          "#a6a18c",
+          "#c5c0a7",
+          "#e2dcc0",
+          "#faf3d4"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Encima",
+        "canonical": "#F5EFE0",
+        "tonalRamp": [
+          "#272624",
+          "#474540",
+          "#66635d",
+          "#85827a",
+          "#a5a196",
+          "#c4bfb3",
+          "#e1dbcd",
+          "#f7f2e6"
+        ]
+      },
+      "mesa": {
+        "role": "neutral",
+        "displayName": "Mesa",
+        "canonical": "#E9E4D6",
+        "tonalRamp": [
+          "#272624",
+          "#464541",
+          "#66635d",
+          "#85827a",
+          "#a4a197",
+          "#c3bfb3",
+          "#e0dbce",
+          "#f5f2ec"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo «Orden de servicio» en la barra superior de la app."
+      },
+      "display-reporte": {
+        "displayName": "Display reporte",
+        "purpose": "Título del reporte HTML."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Título de diálogos, en rojo."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nombre de la verificación seleccionada en el panel de trabajo."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos impresos: campos, secciones, palabras de estado; mayúsculas espaciadas en rojo."
+      },
+      "label-reporte": {
+        "displayName": "Label reporte",
+        "purpose": "Rótulos y encabezados de sección en el reporte."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto general de la app."
+      },
+      "body-reporte": {
+        "displayName": "Body reporte",
+        "purpose": "Texto corrido del reporte."
+      },
+      "item": {
+        "displayName": "Item",
+        "purpose": "Nombre de cada verificación y texto de botones."
+      },
+      "resultado": {
+        "displayName": "Resultado",
+        "purpose": "Resumen azul bajo cada verificación."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "purpose": "Cursiva: «Reparado HH:mm · …», «reparable»."
+      },
+      "dato": {
+        "displayName": "Dato",
+        "purpose": "IP, rutas, usuarios; lo que se copia tal cual."
+      },
+      "codigo": {
+        "displayName": "Código",
+        "purpose": "Código de verificación (PC-01) en rojo."
+      },
+      "folio": {
+        "displayName": "Folio",
+        "purpose": "«N.º 000005» en rojo."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "sin-movimiento",
+        "value": "none",
+        "purpose": "Sin animaciones: resultados y reparaciones aparecen escritos en azul al terminar; el cambio de estado es instantáneo."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "reporte-estrecho",
+        "value": "700px"
+      },
+      {
+        "name": "ventana-minima",
+        "value": "1100px"
+      }
+    ],
+    "strokes": [
+      {
+        "name": "regla-mayor",
+        "value": "2px solid #C8102E",
+        "purpose": "Bajo la barra superior, borde superior de diálogos, bajo la cabecera del reporte."
+      },
+      {
+        "name": "regla-seccion",
+        "value": "1px solid #C8102E",
+        "purpose": "Bajo rótulos de sección y franjas."
+      },
+      {
+        "name": "regla-fila",
+        "value": "1px solid #E9A3AD",
+        "purpose": "Entre filas y separadores verticales."
+      },
+      {
+        "name": "renglon",
+        "value": "1px solid #E3C96A",
+        "purpose": "Renglones del panel amarillo cada 30px."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Acción principal (Diagnosticar): sello rojo lleno.",
+      "html": "<button class=\"ds-btn-primary\">Diagnosticar</button>",
+      "css": ".ds-btn-primary{background:#C8102E;color:#fff;border:1px solid #C8102E;border-radius:0;height:36px;padding:0 16px;font:600 13px 'Segoe UI Semibold','Segoe UI',sans-serif;cursor:pointer}.ds-btn-primary:hover{background:#B00E29;border-color:#B00E29}.ds-btn-primary:active{background:#A00C24;border-color:#A00C24}.ds-btn-primary:focus-visible{outline:2px solid #fff;outline-offset:-5px}"
+    },
+    {
+      "name": "Botón secundario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Resto de acciones: contorno rojo sobre blanco.",
+      "html": "<button class=\"ds-btn-secondary\">Carpeta de escaneo</button>",
+      "css": ".ds-btn-secondary{background:#FFFEFA;color:#C8102E;border:1px solid #C8102E;border-radius:0;height:36px;padding:0 16px;font:600 13px 'Segoe UI Semibold','Segoe UI',sans-serif;cursor:pointer}.ds-btn-secondary:hover{background:#F6DDE1}.ds-btn-secondary:active{background:#E9A3AD}.ds-btn-secondary:focus-visible{outline:2px solid #1F3A93;outline-offset:-5px}"
+    },
+    {
+      "name": "Campo de dato",
+      "kind": "input",
+      "refersTo": "input-dato",
+      "description": "Campo editable: lo que el técnico escribe va en tinta azul Consolas.",
+      "html": "<input class=\"ds-input-dato\" value=\"C:\\Escaneos\">",
+      "css": ".ds-input-dato{background:#FFFEFA;color:#1F3A93;border:1px solid #6A5F58;border-radius:0;padding:6px 8px;font:15px Consolas,monospace}.ds-input-dato:focus-visible{outline:2px solid #1F3A93;outline-offset:0}"
+    },
+    {
+      "name": "Fila de verificación",
+      "kind": "custom",
+      "refersTo": "fila-verificacion",
+      "description": "Línea del formulario: casilla, código rojo, nombre, resultado azul y estado.",
+      "html": "<div class=\"ds-fila\" tabindex=\"0\"><svg class=\"ds-casilla\" viewBox=\"0 0 20 20\"><rect x=\".75\" y=\".75\" width=\"18.5\" height=\"18.5\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"1.5\"/><path d=\"M5 5 15 15M15 5 5 15\" stroke=\"#C8102E\" stroke-width=\"2.4\" stroke-linecap=\"round\" fill=\"none\"/></svg><span class=\"ds-cod\">RED-03</span><span class=\"ds-txt\"><b>Firewall: compartir archivos</b><span>El firewall bloquea el acceso a las carpetas compartidas (puerto 445).</span></span><span class=\"ds-est\">FALLA</span></div>",
+      "css": "@font-face{font-family:'Barlow Condensed';font-weight:600 700;src:local('Barlow Condensed Bold'),local('BarlowCondensed-Bold')}.ds-fila{display:grid;grid-template-columns:20px 62px 1fr auto;gap:14px;align-items:start;min-height:56px;padding:8px 16px;background:#FBF8EF;border-bottom:1px solid #E9A3AD;font-family:'Segoe UI',sans-serif;cursor:pointer;box-sizing:border-box}.ds-fila:hover{background:#F5EFE0}.ds-fila:focus-visible{background:#FFF8D8;outline:1.5px solid #1F3A93;outline-offset:-2px}.ds-casilla{width:20px;height:20px;margin-top:10px}.ds-cod{font:12px Consolas,monospace;color:#C8102E;margin-top:3px}.ds-txt{display:flex;flex-direction:column}.ds-txt b{font-weight:600;font-size:13px;color:#2B2B2B}.ds-txt span{font-size:12.5px;color:#1F3A93}.ds-est{font:700 14px 'Barlow Condensed','Segoe UI',sans-serif;letter-spacing:.1em;color:#C8102E}"
+    },
+    {
+      "name": "Rótulo de sección",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Encabezado de grupo: versalitas rojas espaciadas, metadato a la derecha, regla roja.",
+      "html": "<div class=\"ds-seccion\"><span>Red</span><small>172.20.10.0/28 · puerta 172.20.10.1</small></div>",
+      "css": "@font-face{font-family:'Barlow Condensed';font-weight:600 700;src:local('Barlow Condensed Bold'),local('BarlowCondensed-Bold')}.ds-seccion{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 8px;border-bottom:1px solid #C8102E;background:#FBF8EF}.ds-seccion span{font:600 14px 'Barlow Condensed','Segoe UI',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8102E}.ds-seccion small{font:11px Consolas,monospace;color:#6A5F58}"
+    },
+    {
+      "name": "Franja de datos",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Datos de la visita: rótulo rojo, valor azul.",
+      "html": "<div class=\"ds-datos\"><div><span>Equipo</span><b>DESKTOP-09J3J6D</b></div><div><span>IP</span><b class=\"m\">172.20.10.10</b></div><div><span>Fecha</span><b>01/12/2026 23:57</b></div></div>",
+      "css": "@font-face{font-family:'Barlow Condensed';font-weight:600 700;src:local('Barlow Condensed Bold'),local('BarlowCondensed-Bold')}.ds-datos{display:grid;grid-template-columns:1fr 1fr 1fr;background:#FBF8EF;border-bottom:1px solid #C8102E}.ds-datos div{padding:8px 14px}.ds-datos div+div{border-left:1px solid #E9A3AD}.ds-datos span{display:block;font:600 12px 'Barlow Condensed','Segoe UI',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8102E}.ds-datos b{font:400 15px 'Segoe UI',sans-serif;color:#1F3A93}.ds-datos b.m{font-family:Consolas,monospace}"
+    },
+    {
+      "name": "Panel Trabajo a realizar",
+      "kind": "card",
+      "refersTo": "panel-trabajo",
+      "description": "La copia amarilla con el detalle de la fila seleccionada.",
+      "html": "<section class=\"ds-trabajo\"><h3>Trabajo a realizar</h3><p class=\"t\"><span>RED-03</span> Firewall: compartir archivos</p><p class=\"r\">El firewall bloquea el acceso a las carpetas compartidas.</p><button class=\"ds-trabajo-btn\">Permitir «Compartir archivos e impresoras»</button></section>",
+      "css": "@font-face{font-family:'Barlow Condensed';font-weight:600 700;src:local('Barlow Condensed Bold'),local('BarlowCondensed-Bold')}.ds-trabajo{background:#FFF3B0;border-left:1px solid #C8102E;padding:16px 24px 24px;font-family:'Segoe UI',sans-serif}.ds-trabajo h3{margin:0 0 14px;padding-bottom:6px;border-bottom:1px solid #C8102E;font:600 14px 'Barlow Condensed','Segoe UI',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8102E}.ds-trabajo .t{margin:0;font:600 17px 'Segoe UI Semibold','Segoe UI',sans-serif;color:#2B2B2B}.ds-trabajo .t span{font:400 16px Consolas,monospace;color:#C8102E}.ds-trabajo .r{color:#1F3A93;font-size:14px}.ds-trabajo-btn{background:#FFFEFA;color:#C8102E;border:1px solid #C8102E;border-radius:0;height:36px;padding:0 16px;font:600 13px 'Segoe UI Semibold','Segoe UI',sans-serif;cursor:pointer}.ds-trabajo-btn:hover{background:#F6DDE1}.ds-trabajo-btn:focus-visible{outline:2px solid #1F3A93;outline-offset:-5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La orden de servicio autocopiativa",
+    "overview": "La app es el talonario del técnico. Todo lo que está *impreso* en el formulario (reglas, rótulos, folio, botones, casillas) va en rojo de imprenta sobre papel crema; todo lo que la app *escribió* durante la visita (resultados, valores, IPs, reparaciones) va en tinta azul. El panel «Trabajo a realizar» es la copia amarilla, y el reporte HTML es el original blanco de la misma orden, con el mismo folio, los mismos rótulos y las mismas casillas.\n\nLa densidad es de formulario: filas de 56 px separadas por reglas finas, secciones con rótulo en versalitas espaciadas y regla roja llena debajo, sin tarjetas ni sombras. La jerarquía la dan el color del trazo (rojo impreso contra azul escrito) y la casilla de estado, no el tamaño ni la elevación. El mundo rechaza explícitamente la utilidad gris con íconos de Windows y el panel oscuro de monitoreo.\n\nPlataforma: WinForms nativo (.NET Framework 4.8, Windows 7–11, mínimo 1100×680 de ventana) con controles pintados a mano, y un reporte HTML autocontenido con las fuentes incrustadas en base64.",
+    "keyCharacteristics": [
+      "Dos tintas con función fija: rojo = estructura impresa, azul = lo que la app escribió.",
+      "Papel crema (#FBF8EF) como fondo; blanco cálido solo en barras y campos.",
+      "Rótulos en Barlow Condensed, mayúsculas espaciadas, siempre en rojo.",
+      "Estados como casillas impresas en rojo con la marca trazada: ✓ verde, ! ámbar, ✗ roja, i azul.",
+      "Esquinas rectas en todo; reglas de 1 px en lugar de cajas.",
+      "Datos técnicos (IP, rutas, códigos, folio) en Consolas."
+    ],
+    "rules": [
+      {
+        "name": "The Two Inks Rule",
+        "body": "El rojo es lo que venía impreso en el talonario; el azul es lo que se escribió en esta visita. Un valor medido nunca va en rojo (salvo la palabra FALLA) y un rótulo nunca va en azul.",
+        "section": "colors"
+      },
+      {
+        "name": "The Carbon Copy Rule",
+        "body": "El amarillo es solo para «trabajo»: lo que hay que hacer o lo que se hizo. No se usa como resalte general ni como color de aviso.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Label Rule",
+        "body": "Todo rótulo estructural va en Barlow Condensed, en mayúsculas espaciadas y en rojo. El texto de lectura nunca va en condensada.",
+        "section": "typography"
+      },
+      {
+        "name": "The Copy-Exactly Rule",
+        "body": "Lo que el técnico tiene que teclear o copiar en la impresora (IP, ruta \\\\\\\\PC\\\\recurso, usuario) va en Consolas azul, nunca en Segoe UI.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ruled-Not-Raised Rule",
+        "body": "Las zonas se separan con reglas y con el color del papel, nunca con sombra, tarjeta flotante ni esquina redondeada.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** pintar en rojo (#C8102E) solo lo que estaría impreso en el talonario y en azul (#1F3A93) todo valor que la app midió o cambió.",
+      "**Do** marcar cada estado con la casilla roja de 20 px y su marca trazada, más la palabra en Barlow espaciada.",
+      "**Do** registrar cada reparación en la fila como nota azul cursiva «Reparado HH:mm · …».",
+      "**Do** escalar toda medida de la app con `Px()` según el DPI.",
+      "**Do** separar zonas con reglas de 1–2 px y con el cambio de papel.",
+      "**Do** mantener el reporte con el mismo folio, rótulos, casillas y tintas que la ventana."
+    ],
+    "donts": [
+      "**Don't** usar sombras, esquinas redondeadas ni tarjetas flotantes.",
+      "**Don't** volver a la utilidad gris de Windows con íconos ni a un panel oscuro de monitoreo.",
+      "**Don't** usar el amarillo fuera del trabajo a realizar / realizado y de las advertencias.",
+      "**Don't** poner datos para copiar (IP, rutas, usuarios) en una letra proporcional.",
+      "**Don't** poner marca del negocio del técnico en el reporte; es neutro."
+    ]
+  }
+}

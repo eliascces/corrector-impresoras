@@ -42,7 +42,7 @@ namespace CorrectorImpresoras.UI
             Color fondo, texto, borde;
             if (!Enabled)
             {
-                fondo = Parent?.BackColor ?? Tema.Papel; texto = Tema.RojoRegla; borde = Tema.RojoRegla;
+                fondo = Parent?.BackColor ?? Tema.Papel; texto = Tema.RojoApagado; borde = Tema.RojoRegla;
             }
             else if (Principal)
             {
