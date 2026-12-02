@@ -118,13 +118,13 @@ dl.para dd{margin:0}
 .firmas div{border-top:1px solid var(--tinta);padding-top:6px;font-size:13px;color:var(--suave)}
 footer{margin-top:40px;font-size:12px;color:var(--suave);border-top:1px solid var(--regla);padding-top:8px}
 @media print{html{background:none}body{padding:0;max-width:none;background:#fff}.trabajo{background:#fff8d0}h2{break-after:avoid}tr{break-inside:avoid}@page{margin:14mm}}
-@media (max-width:700px){body{padding:24px 18px}h1{font-size:32px}.datos{grid-template-columns:1fr 1fr}.datos div+div{border-left:none;padding-left:0}dl.para{grid-template-columns:1fr}}
+@media (max-width:700px){body{padding:24px 18px}h1{font-size:32px}thead{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:26px 58px 1fr auto;column-gap:8px;border-bottom:1px solid var(--regla);padding:8px 0}tr.sec{display:block;border-bottom:1px solid var(--rojo)}td{border:none;padding:0}td:nth-child(4){grid-column:2/5;grid-row:2;margin-top:4px}td:nth-child(5){grid-column:4;grid-row:1}.datos{grid-template-columns:1fr 1fr}.datos div+div{border-left:none;padding-left:0}dl.para{grid-template-columns:1fr}}
 </style></head><body>");
 
             sb.Append($"<header class='cab'><div><h1>Orden de servicio</h1><p class='sub'>Diagnóstico y reparación de impresión y escaneo</p></div><div class='folio'>N.º {H(ctx.Folio)}</div></header>");
             sb.Append("<section class='datos'>");
             sb.Append($"<div><span class='rot'>Equipo</span><b>{H(eq?.Nombre)}</b></div>");
-            sb.Append($"<div><span class='rot'>IP</span><b>{H(eq?.IpPrincipal)}</b></div>");
+            sb.Append($"<div><span class='rot'>IP</span><b class='dato'>{H(eq?.IpPrincipal)}</b></div>");
             sb.Append($"<div><span class='rot'>Sistema</span><b>{H(eq?.Sistema)}</b></div>");
             sb.Append($"<div><span class='rot'>Fecha</span><b>{ctx.Inicio:dd/MM/yyyy HH:mm}</b></div>");
             sb.Append("</section>");

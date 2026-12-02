@@ -30,6 +30,7 @@ namespace CorrectorImpresoras.UI
         private readonly Boton _bReporte = new Boton("Reporte de la visita");
 
         // Panel de trabajo
+        private readonly Label _tCodigo = new Label();
         private readonly Label _tTitulo = new Label();
         private readonly Label _tResumen = new Label();
         private readonly TextBox _tDetalle = new TextBox();
@@ -40,7 +41,7 @@ namespace CorrectorImpresoras.UI
         private readonly List<Boton> _copiar = new List<Boton>();
 
         private string _textoEstado = "Preparando…";
-        private Font _fTitulo, _fFolio, _fRotulo, _fValor, _fEstado, _fRotuloPanel, _fDato;
+        private Font _fTitulo, _fFolio, _fRotulo, _fValor, _fEstado, _fRotuloPanel, _fDato, _fDatoFranja;
 
         public MainForm()
         {
@@ -111,6 +112,7 @@ namespace CorrectorImpresoras.UI
             _fEstado = Tema.Texto(9f);
             _fRotuloPanel = Tema.Rotulo(10.5f);
             _fDato = Tema.Dato(10.5f);
+            _fDatoFranja = Tema.Dato(11.5f);
         }
 
         private int Px(int v) => Tema.Px(this, v);
@@ -181,7 +183,7 @@ namespace CorrectorImpresoras.UI
             {
                 int w = (int)(_datos.Width * proporciones[i]);
                 Tema.DibujarEspaciado(g, campos[i].Item1, _fRotulo, Tema.Rojo, x + Px(22), Px(6), Px(1) * 1.4f);
-                TextRenderer.DrawText(g, campos[i].Item2, _fValor, new Rectangle(x + Px(22), Px(23), w - Px(30), Px(24)), Tema.Azul,
+                TextRenderer.DrawText(g, campos[i].Item2, i == 1 ? _fDatoFranja : _fValor, new Rectangle(x + Px(22), Px(23), w - Px(30), Px(24)), Tema.Azul,
                     TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
                 if (i > 0) using (var p = new Pen(Tema.RojoRegla)) g.DrawLine(p, x, Px(8), x, _datos.Height - Px(8));
                 x += w;
@@ -197,7 +199,28 @@ namespace CorrectorImpresoras.UI
             string der = $"Cambios realizados: {_ctx.Cambios.Count}" + (_ctx.Equipo != null && !_ctx.Equipo.EsAdmin ? "   ·   SIN PERMISOS DE ADMINISTRADOR" : "");
             int anchoDer = TextRenderer.MeasureText(g, der, _fEstado).Width;
             TextRenderer.DrawText(g, der, _fEstado, r, _ctx.Equipo != null && !_ctx.Equipo.EsAdmin ? Tema.Rojo : Tema.Azul, TextFormatFlags.VerticalCenter | TextFormatFlags.Right | TextFormatFlags.NoPrefix);
-            var izq = new Rectangle(r.X, r.Y, Math.Max(0, r.Width - anchoDer - Px(28)), r.Height);
+            // Conteo vivo: lo primero que se lee son las fallas y avisos.
+            int xc = r.X;
+            if (_verifs.Count > 0)
+            {
+                var partes = new[]
+                {
+                    (Plural(_verifs.Count(v => v.Ultimo?.Estado == Core.Estado.Falla), "falla", "fallas"), Tema.Rojo),
+                    (Plural(_verifs.Count(v => v.Ultimo?.Estado == Core.Estado.Aviso), "aviso", "avisos"), Tema.Ambar),
+                    (Plural(_verifs.Count(v => v.Ultimo?.Estado == Core.Estado.OK), "correcto", "correctos"), Tema.Verde),
+                };
+                using (var negrita = Tema.TextoSemi(9f))
+                {
+                    foreach (var (texto, color) in partes)
+                    {
+                        TextRenderer.DrawText(g, texto, negrita, new Point(xc, (r.Height - negrita.Height) / 2), color, TextFormatFlags.NoPrefix);
+                        xc += TextRenderer.MeasureText(g, texto, negrita).Width + Px(6);
+                    }
+                }
+                using (var p = new Pen(Tema.RojoRegla)) g.DrawLine(p, xc + Px(6), Px(8), xc + Px(6), r.Height - Px(8));
+                xc += Px(18);
+            }
+            var izq = new Rectangle(xc, r.Y, Math.Max(0, r.Right - anchoDer - Px(28) - xc), r.Height);
             TextRenderer.DrawText(g, _textoEstado, _fEstado, izq, Tema.Tinta, TextFormatFlags.VerticalCenter | TextFormatFlags.PathEllipsis | TextFormatFlags.NoPrefix);
         }
 
@@ -205,6 +228,12 @@ namespace CorrectorImpresoras.UI
 
         private void ConstruirPanelTrabajo()
         {
+            _tCodigo.Font = Tema.Dato(12f);
+            _tCodigo.ForeColor = Tema.Rojo;
+            _tCodigo.AutoSize = true;
+            _tCodigo.BackColor = Tema.Amarillo;
+            _tCodigo.UseMnemonic = false;
+
             _tTitulo.Font = Tema.TextoSemi(13f);
             _tTitulo.ForeColor = Tema.Tinta;
             _tTitulo.AutoSize = true;
@@ -237,26 +266,37 @@ namespace CorrectorImpresoras.UI
             _tDatos.BackColor = Tema.Amarillo;
             _tDatos.Paint += PintarDatosImpresora;
 
-            _trabajo.Controls.AddRange(new Control[] { _tTitulo, _tResumen, _tDetalle, _bReparar, _tNotas, _tDatos });
+            _trabajo.Controls.AddRange(new Control[] { _tCodigo, _tTitulo, _tResumen, _tDetalle, _bReparar, _tNotas, _tDatos });
         }
 
-        private string _rotuloTrabajo = "Trabajo a realizar";
+        private int _finContenido;
 
         private void PintarTrabajo(object sender, PaintEventArgs e)
         {
             var g = e.Graphics;
             using (var p = new Pen(Tema.Rojo, Px(1))) g.DrawLine(p, 0, 0, 0, _trabajo.Height);
-            Tema.DibujarEspaciado(g, _rotuloTrabajo, _fRotuloPanel, Tema.Rojo, Px(24), Px(18), Px(1) * 1.6f);
+            Tema.DibujarEspaciado(g, "Trabajo a realizar", _fRotuloPanel, Tema.Rojo, Px(24), Px(16), Px(1) * 1.6f);
+            using (var p = new Pen(Tema.Rojo, Px(1)))
+                g.DrawLine(p, Px(20), Px(42), _trabajo.Width - Px(20), Px(42));
+            // Renglones de la copia amarilla: el espacio libre queda pautado para lo que se escriba a mano.
             using (var p = new Pen(Tema.AmarilloRegla, Px(1)))
-                g.DrawLine(p, Px(24), _tDatos.Top - Px(14), _trabajo.Width - Px(24), _tDatos.Top - Px(14));
+            {
+                int paso = Px(30);
+                for (int ry = _finContenido + paso; ry < _tDatos.Top - Px(18); ry += paso)
+                    g.DrawLine(p, Px(24), ry, _trabajo.Width - Px(24), ry);
+                g.DrawLine(p, Px(20), _tDatos.Top - Px(8), _trabajo.Width - Px(20), _tDatos.Top - Px(8));
+            }
         }
 
         private void ComponerTrabajo()
         {
             int x = Px(24), ancho = _trabajo.Width - Px(48);
-            int y = Px(46);
-            _tTitulo.MaximumSize = new Size(ancho, 0);
-            _tTitulo.Location = new Point(x, y); y += _tTitulo.PreferredHeight + Px(6);
+            int y = Px(60);
+            int xt = x;
+            _tCodigo.Visible = _tCodigo.Text.Length > 0;
+            if (_tCodigo.Visible) { _tCodigo.Location = new Point(x, y + Px(3)); xt = x + _tCodigo.PreferredWidth + Px(6); }
+            _tTitulo.MaximumSize = new Size(ancho - (xt - x), 0);
+            _tTitulo.Location = new Point(xt, y); y += _tTitulo.PreferredHeight + Px(6);
             _tResumen.MaximumSize = new Size(ancho, 0);
             _tResumen.Location = new Point(x, y); y += _tResumen.PreferredHeight + Px(12);
 
@@ -282,6 +322,7 @@ namespace CorrectorImpresoras.UI
             }
             _tNotas.MaximumSize = new Size(ancho, 0);
             _tNotas.Location = new Point(x, y);
+            _finContenido = _tNotas.Visible ? _tNotas.Bottom : y - Px(10);
             _trabajo.Invalidate();
         }
 
@@ -293,6 +334,11 @@ namespace CorrectorImpresoras.UI
             foreach (var (rot, val) in _datosImpresora)
             {
                 TextRenderer.DrawText(g, rot, Tema.Texto(8.5f), new Point(Px(24), y), Tema.TintaSuave, TextFormatFlags.NoPrefix);
+                if (val == SinConfigurar)
+                {
+                    TextRenderer.DrawText(g, "Sin configurar todavía.", Tema.Texto(10f), new Rectangle(Px(24), y + Px(17), _tDatos.Width - Px(150), Px(22)), Tema.TintaSuave, TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
+                    y += Px(46); continue;
+                }
                 TextRenderer.DrawText(g, val, _fDato, new Rectangle(Px(24), y + Px(17), _tDatos.Width - Px(120), Px(22)), Tema.Azul,
                     TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix | TextFormatFlags.SingleLine);
                 y += Px(46);
@@ -313,13 +359,19 @@ namespace CorrectorImpresoras.UI
             }
             else
             {
-                _datosImpresora.Add(("Carpeta de escaneo", "sin configurar"));
+                _datosImpresora.Add(("Carpeta de escaneo", SinConfigurar));
             }
             foreach (var b in _copiar) { _tDatos.Controls.Remove(b); b.Dispose(); }
             _copiar.Clear();
             foreach (var (rot, val) in _datosImpresora)
             {
-                if (val == "sin configurar") continue;
+                if (val == SinConfigurar)
+                {
+                    var bc = new Boton("Configurar") { Font = Tema.Texto(8.5f) };
+                    bc.Click += async (s, e) => { if (!_ocupado && ConfigurarEscaneo()) await Diagnosticar(); };
+                    _copiar.Add(bc); _tDatos.Controls.Add(bc);
+                    continue;
+                }
                 var b = new Boton("Copiar") { Font = Tema.Texto(8.5f), TabStop = true };
                 string copia = val.Contains("  ·  ") ? val.Replace("  ·  ", " ") : val;
                 b.Click += (s, e) =>
@@ -333,12 +385,14 @@ namespace CorrectorImpresoras.UI
             _tDatos.Invalidate();
         }
 
+        private const string SinConfigurar = "(sin configurar)";
+
         private void ColocarBotonesCopiar()
         {
             int y = Px(30);
             foreach (var b in _copiar)
             {
-                b.Size = new Size(Px(66), Px(26));
+                b.Size = new Size(b.Text == "Configurar" ? Px(96) : Px(66), Px(26));
                 b.Location = new Point(_tDatos.Width - Px(24) - b.Width, y + Px(12));
                 y += Px(46);
             }
@@ -352,7 +406,7 @@ namespace CorrectorImpresoras.UI
                 int fallas = _verifs.Count(x => x.Ultimo?.Estado == Core.Estado.Falla);
                 int avisos = _verifs.Count(x => x.Ultimo?.Estado == Core.Estado.Aviso);
                 int reparables = Reparables().Count;
-                _rotuloTrabajo = "Trabajo a realizar";
+                _tCodigo.Text = "";
                 _tTitulo.Text = _verifs.Count == 0 ? "Diagnóstico en curso" :
                     fallas + avisos == 0 ? "Todo en orden" : $"{Plural(fallas, "falla", "fallas")} · {Plural(avisos, "aviso", "avisos")}";
                 _tResumen.Text = _verifs.Count == 0 ? "Revisando esta PC, la red, las impresoras y la carpeta de escaneo." :
@@ -365,17 +419,32 @@ namespace CorrectorImpresoras.UI
             else
             {
                 var r = v.Ultimo;
-                _rotuloTrabajo = $"Trabajo a realizar · {v.Codigo}";
+                _tCodigo.Text = v.Codigo;
                 _tTitulo.Text = v.Nombre;
                 _tResumen.Text = r?.Resumen ?? "Sin diagnosticar todavía.";
                 _tDetalle.Text = (r?.Detalle ?? "").Replace("\r\n", "\n").Replace("\n", "\r\n");
                 _bReparar.Visible = r != null && r.Reparable;
                 _bReparar.Text = r?.Accion ?? "Reparar";
-                _bReparar.Enabled = !_ocupado;
+                _bReparar.Enabled = !_ocupado && EsAdmin;
                 _tNotas.Visible = v.Reparaciones.Count > 0;
                 _tNotas.Text = string.Join("\n", v.Reparaciones);
+                if (!EsAdmin && _bReparar.Visible) { _tNotas.Visible = true; _tNotas.Text = "Para reparar, abra la app como administrador (clic derecho > Ejecutar como administrador)."; }
             }
             ComponerTrabajo();
+        }
+
+        private bool EsAdmin => _ctx.Equipo == null || _ctx.Equipo.EsAdmin;
+
+        private string Conteo(Etapa etapa)
+        {
+            var l = _verifs.Where(v => v.Etapa == etapa && v.Ultimo != null && v.Ultimo.Estado != Core.Estado.NoAplica).ToList();
+            if (l.Count == 0) return "";
+            int f = l.Count(v => v.Ultimo.Estado == Core.Estado.Falla), a = l.Count(v => v.Ultimo.Estado == Core.Estado.Aviso), ok = l.Count(v => v.Ultimo.Estado == Core.Estado.OK);
+            var partes = new List<string>();
+            if (f > 0) partes.Add(Plural(f, "falla", "fallas"));
+            if (a > 0) partes.Add(Plural(a, "aviso", "avisos"));
+            if (ok > 0) partes.Add(Plural(ok, "correcto", "correctos"));
+            return string.Join(" · ", partes);
         }
 
         private static string Plural(int n, string uno, string varios) => n == 1 ? "1 " + uno : n + " " + varios;
@@ -390,6 +459,7 @@ namespace CorrectorImpresoras.UI
             _ocupado = si;
             UseWaitCursor = si;
             foreach (var b in new[] { _bDiagnosticar, _bRepararTodo, _bCarpeta, _bReporte, _bReparar }) b.Enabled = !si;
+            if (!si) _bReparar.Enabled = EsAdmin;
             if (!si) ActualizarBotones();
         }
 
@@ -397,7 +467,7 @@ namespace CorrectorImpresoras.UI
         {
             int n = Reparables().Count;
             _bRepararTodo.Text = n > 0 ? $"Reparar todo ({n})" : "Reparar todo";
-            _bRepararTodo.Enabled = n > 0 && !_ocupado;
+            _bRepararTodo.Enabled = n > 0 && !_ocupado && EsAdmin;
             UbicarBotones();
             _barra.Invalidate();
         }
@@ -407,7 +477,7 @@ namespace CorrectorImpresoras.UI
         private void ActualizarMetas()
         {
             var eq = _ctx.Equipo;
-            _tabla.Metas[Etapa.EstaPC] = eq == null ? "" : $"{eq.Nombre} · {eq.Sistema}";
+            _tabla.Metas[Etapa.EstaPC] = Conteo(Etapa.EstaPC);
             _tabla.Metas[Etapa.Red] = eq?.Principal == null ? "sin red" : $"{eq.Principal.Subred} · puerta {eq.Principal.Puerta?.ToString() ?? "—"}";
             int fisicas = _ctx.Impresoras.Count(i => i.Tipo != TipoPuerto.Virtual);
             _tabla.Metas[Etapa.Impresoras] = $"{fisicas} instalada{(fisicas == 1 ? "" : "s")}";
@@ -443,7 +513,8 @@ namespace CorrectorImpresoras.UI
                 }
                 Recordar();
                 int f = _verifs.Count(x => x.Ultimo.Estado == Core.Estado.Falla), a = _verifs.Count(x => x.Ultimo.Estado == Core.Estado.Aviso);
-                Estado($"Diagnóstico {DateTime.Now:HH:mm} · {_verifs.Count(x => x.Ultimo.Estado != Core.Estado.NoAplica)} verificaciones · {Plural(f, "falla", "fallas")} · {Plural(a, "aviso", "avisos")}");
+                Estado($"Diagnóstico {DateTime.Now:HH:mm} · {_verifs.Count(x => x.Ultimo.Estado != Core.Estado.NoAplica)} verificaciones revisadas");
+                ActualizarMetas();
                 _tabla.TextoVacio = "No hay nada que verificar.";
             }
             catch (Exception ex)
@@ -572,6 +643,8 @@ namespace CorrectorImpresoras.UI
                 if (h == null) _historial.Add(h = new Huella { Clave = Clave(v), Inicial = v.Inicial });
                 h.Reparaciones = v.Reparaciones.ToList();
             }
+            ActualizarMetas();
+            _estado.Invalidate();
         }
 
         // ---------- IInteraccion (las reparaciones corren en otro hilo) ----------

@@ -19,8 +19,8 @@ namespace CorrectorImpresoras.UI
 
         private Dialogo(string titulo, string mensaje, string advertencia, string textoAceptar)
         {
-            AutoScaleMode = AutoScaleMode.Dpi;
-            AutoScaleDimensions = new SizeF(96f, 96f);
+            // Sin autoescalado: todo se mide con Px() según el DPI real.
+            AutoScaleMode = AutoScaleMode.None;
             Text = titulo;
             BackColor = Tema.Papel;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -28,8 +28,7 @@ namespace CorrectorImpresoras.UI
             ShowInTaskbar = false;
             StartPosition = FormStartPosition.CenterParent;
             Font = Tema.Texto(10f);
-            ClientSize = new Size(560, 200);
-            Padding = new Padding(24, 20, 24, 18);
+            ClientSize = new Size(Tema.Px(this, 560), Tema.Px(this, 200));
 
             _titulo.Text = titulo;
             _titulo.Font = Tema.Titulo(17f);
@@ -52,7 +51,7 @@ namespace CorrectorImpresoras.UI
                 _advTexto.AutoSize = true;
                 _advTexto.UseMnemonic = false;
                 _advTexto.MaximumSize = new Size(484, 0);
-                _advTexto.Location = new Point(14, 10);
+                _advTexto.Location = new Point(Tema.Px(this, 14), Tema.Px(this, 10));
                 _advertencia.Controls.Add(_advTexto);
                 _advertencia.Paint += (s, e) =>
                 {
@@ -67,8 +66,9 @@ namespace CorrectorImpresoras.UI
             _botones.FlowDirection = FlowDirection.RightToLeft;
             _botones.AutoSize = true;
             _botones.BackColor = Tema.Papel;
-            _botones.Controls.Add(_aceptar);
+            // De derecha a izquierda: [Aceptar] [Cancelar], como en Windows.
             _botones.Controls.Add(_cancelar);
+            _botones.Controls.Add(_aceptar);
         }
 
         private void Componer()
@@ -156,7 +156,7 @@ namespace CorrectorImpresoras.UI
                 d._aceptar.Enabled = d._lista.SelectedIndex >= 0;
                 d._lista.SelectedIndexChanged += (s, e) => d._aceptar.Enabled = d._lista.SelectedIndex >= 0;
                 d._lista.DoubleClick += (s, e) => { if (d._lista.SelectedIndex >= 0) { d.DialogResult = DialogResult.OK; } };
-                d.ClientSize = new Size(680, d.ClientSize.Height);
+                d.ClientSize = new Size(Tema.Px(d, 680), d.ClientSize.Height);
                 return d.ShowDialog(dueño) == DialogResult.OK ? d._lista.SelectedIndex : -1;
             }
         }

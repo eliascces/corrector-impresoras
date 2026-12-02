@@ -70,8 +70,7 @@ namespace CorrectorImpresoras.UI
 
             Controls.Add(Rotulo("Carpeta en esta PC", 24, y)); y += 24;
             _ruta.SetBounds(24, y, 480, 28);
-            var examinar = new Boton("Examinar…");
-            examinar.Ajustar();
+            var examinar = new Boton("Examinar…") { Size = new Size(110, 34) };
             examinar.Location = new Point(616 - examinar.Width, y - 3);
             examinar.Click += (s, e) =>
             {
@@ -97,9 +96,10 @@ namespace CorrectorImpresoras.UI
 
             var guardar = new Boton("Guardar", true);
             var cancelar = new Boton("Cancelar") { DialogResult = DialogResult.Cancel };
-            guardar.Ajustar(); cancelar.Ajustar();
-            guardar.Location = new Point(616 - guardar.Width, y);
-            cancelar.Location = new Point(guardar.Left - 10 - cancelar.Width, y);
+            // Tamaños en unidades de 96 ppp: el autoescalado del formulario los ajusta al DPI real.
+            guardar.Size = new Size(110, 36); cancelar.Size = new Size(110, 36);
+            cancelar.Location = new Point(616 - cancelar.Width, y);
+            guardar.Location = new Point(cancelar.Left - 10 - guardar.Width, y);
             guardar.Click += (s, e) => Guardar();
             Controls.Add(guardar); Controls.Add(cancelar);
             AcceptButton = guardar; CancelButton = cancelar;
